@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF — Sensi 2026</title>
+    <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080b12;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 30px 10px;
+  background: #101725;
+  border-bottom: 2px solid #ff7900;
+}
+
+header h1 {
+  font-size: 35px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px #ff7900;
+}
+
+header span {
+  color: #ff7900;
+}
+
+header p {
+  color: #00aaff;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.intro h2 {
+  color: #ff7900;
+  margin-bottom: 8px;
+}
+
+.intro p {
+  color: #aaa;
+}
+
+.styles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.styles button {
+  padding: 17px;
+  background: #151f30;
+  color: white;
+  border: 1px solid #ff7900;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.styles button:hover {
+  background: #1e2b42;
+}
+
+.styles button:active,
+.styles button.selecionado {
+  background: #ff7900;
+  color: #000;
+}
+
+.resultado {
+  background: #111a29;
+  border: 1px solid #00aaff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 25px;
+  display: none;
+}
+
+.resultado.mostrar {
+  display: block;
+}
+
+.resultado h2 {
+  color: #00aaff;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.valor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #202b3d;
+  padding: 12px;
+  margin: 9px 0;
+  border-radius: 7px;
+}
+
+.valor strong {
+  color: #ff7900;
+  font-size: 18px;
+}
+
+.controles {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.controles button,
+.acoes button {
+  flex: 1;
+  padding: 12px;
+  background: #ff7900;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.controles button:hover,
+.acoes button:hover {
+  opacity: 0.85;
+}
+
+.acoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.acoes button:last-child {
+  background: #007dce;
+}
+
+.jogar-section {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.jogar-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(90deg, #ff7900, #ffaa00);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 15px #ff7900;
+}
+
+.jogar-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px #ff7900;
+}
+
+.dicas {
+  background: #111a29;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 25px;
+  border-left: 3px solid #ff7900;
+}
+
+.dicas h2 {
+  color: #ff7900;
+  margin-bottom: 15px;
+}
+
+.dicas p {
+  color: #ccc;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.aviso {
+  text-align: center;
+  color: #ffb000;
+  background: #30200e;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: #666;
+  padding: 25px;
+  font-size: 12px;
+}
+
+.copiado {
+  background: #28a745 !important;
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>FF — <span>SENSI</span> 2026</h1>
+    <p>Gerador de Sensibilidade Completa | Escala até 200</p>
+</header>
+
+<main>
+    <div class="intro">
+        <h2>Escolha seu Estilo</h2>
+        <p>Selecione abaixo o estilo de jogo e gere sua sensibilidade</p>
+    </div>
+
+    <div class="styles">
+        <button onclick="gerar('corrida')">🏃 Corrida / Movimento — Rápida e ágil</button>
+        <button onclick="gerar('equilibrado')">⚖️ Equilibrado — Bom pra tudo ⭐</button>
+        <button onclick="gerar('precisao')">🎯 Precisão / Cabeça — Foco em HS</button>
+        <button onclick="gerar('sniper')">🐲 Sniper AWM — Mira estável</button>
+        <button onclick="gerar('mestre')">⚡ Mestre / Rápido — Velocidade máxima</button>
+    </div>
+
+    <div class="resultado" id="resultado">
+        <h2 id="nomeEstilo">Sensibilidade</h2>
+        
+        <div class="valor">
+            <span>Geral</span>
+            <strong id="vGeral">0</strong>
+        </div>
+        <div class="valor">
+            <span>Ponto Vermelho</span>
+            <strong id="vPonto">0</strong>
+        </div>
+        <div class="valor">
+            <span>Mira 2x</span>
+            <strong id="v2x">0</strong>
+        </div>
+        <div class="valor">
+            <span>Mira 4x</span>
+            <strong id="v4x">0</strong>
+        </div>
+        <div class="valor">
+            <span>Mira AWM</span>
+            <strong id="vAwm">0</strong>
+        </div>
+        <div class="valor">
+            <span>Botão de Atirar</span>
+            <strong id="vBotao">0%</strong>
+        </div>
+        <div class="valor">
+            <span>DPI Sugerido</span>
+            <strong id="vDPI">0</strong>
+        </div>
+
+        <div class="controles">
+            <button onclick="ajustar(-5)">➖ Diminuir -5</button>
+            <button onclick="ajustar(5)">➕ Aumentar +5</button>
+        </div>
+
+        <div class="acoes">
+            <button onclick="copiar()">📋 Copiar Valores</button>
+            <button onclick="compartilhar()">🔗 Compartilhar</button>
+        </div>
+    </div>
+
+    <div class="dicas">
+        <h2>💡 Dicas Importantes</h2>
+        <p>✅ Sempre teste no <strong>Modo Treino</strong> primeiro</p>
+        <p>✅ Se a mira passar da cabeça → <strong>diminua 5 pontos</strong></p>
+        <p>✅ Se a mira não chegar na cabeça → <strong>aumente 5 pontos</strong></p>
+        <p>✅ Ajuste de pouquinho em pouquinho, de 5 em 5</p>
+        <p>⚠️ Não use DPI acima de <strong>550</strong> — pode prejudicar seu celular</p>
+    </div>
+
+    <div class="aviso">
+        ⚠️ Este app é uma ferramenta de referência. Ajuste conforme seu celular e estilo de jogo.
+    </div>
+
+    <div class="jogar-section">
+        <button class="jogar-btn" onclick="jogarAgora()">🎮 JOGAR AGORA</button>
+    </div>
+</main>
+
+<footer>
+    <p>FF — Sensi 2026 | Gerador de Sensibilidade</p>
+</footer>
+
+<script>
+// DADOS DOS ESTILOS
+const estilos = {
+    corrida: {
+        nome: "🏃 Corrida / Movimento",
+        geral: 185,
+        ponto: 178,
+        x2: 165,
+        x4: 148,
+        awm: 110,
+        botao: 85,
+        dpi: "480 – 520"
+    },
+    equilibrado: {
+        nome: "⚖️ Equilibrado ⭐",
+        geral: 165,
+        ponto: 160,
+        x2: 152,
+        x4: 135,
+        awm: 95,
+        botao: 75,
+        dpi: "440 – 470"
+    },
+    precisao: {
+        nome: "🎯 Precisão / Cabeça",
+        geral: 145,
+        ponto: 140,
+        x2: 130,
+        x4: 118,
+        awm: 82,
+        botao: 65,
+        dpi: "400 – 430"
+    },
+    sniper: {
+        nome: "🐲 Sniper AWM",
+        geral: 130,
+        ponto: 125,
+        x2: 115,
+        x4: 105,
+        awm: 90,
+        botao: 60,
+        dpi: "380 – 410"
+    },
+    mestre: {
+        nome: "⚡ Mestre / Rápido",
+        geral: 195,
+        ponto: 190,
+        x2: 180,
+        x4: 165,
+        awm: 130,
+        botao: 90,
+        dpi: "500 – 550 ⚠️"
+    }
+};
+
+let estiloAtual = null;
+
+// MOSTRAR RESULTADO
+function gerar(tipo) {
+    estiloAtual = {...estilos[tipo]};
+    
+    document.getElementById('nomeEstilo').textContent = estiloAtual.nome;
+    document.getElementById('vGeral').textContent = estiloAtual.geral;
+    document.getElementById('vPonto').textContent = estiloAtual.ponto;
+    document.getElementById('v2x').textContent = estiloAtual.x2;
+    document.getElementById('v4x').textContent = estiloAtual.x4;
+    document.getElementById('vAwm').textContent = estiloAtual.awm;
+    document.getElementById('vBotao').textContent = estiloAtual.botao + '%';
+    document.getElementById('vDPI').textContent = estiloAtual.dpi;
+    
+    document.getElementById('resultado').classList.add('mostrar');
+    window.scrollTo({ top: document.getElementById('resultado').offsetTop - 20, behavior: 'smooth' });
+}
+
+// AJUSTAR VALORES
+function ajustar(quantidade) {
+    if (!estiloAtual) return;
+    
+    estiloAtual.geral = Math.max(0, Math.min(200, estiloAtual.geral + quantidade));
+    estiloAtual.ponto = Math.max(0, Math.min(200, estiloAtual.ponto + quantidade));
+    estiloAtual.x2 = Math.max(0, Math.min(200, estiloAtual.x2 + quantidade));
+    estiloAtual.x4 = Math.max(0, Math.min(200, estiloAtual.x4 + quantidade));
+    estiloAtual.awm = Math.max(0, Math.min(200, estiloAtual.awm + quantidade));
+    estiloAtual.botao = Math.max(0, Math.min(100, estiloAtual.botao + quantidade));
+    
+    document.getElementById('vGeral').textContent = estiloAtual.geral;
+    document.getElementById('vPonto').textContent = estiloAtual.ponto;
+    document.getElementById('v2x').textContent = estiloAtual.x2;
+    document.getElementById('v4x').textContent = estiloAtual.x4;
+    document.getElementById('vAwm').textContent = estiloAtual.awm;
+    document.getElementById('vBotao').textContent = estiloAtual.botao + '%';
+}
+
+// COPIAR VALORES
+function copiar() {
+    if (!estiloAtual) return;
+    
+    const texto = `
+🎮 ${estiloAtual.nome}
+━━━━━━━━━━━━━━━━━━
+🔹 Geral: ${estiloAtual.geral}
+🔹 Ponto Vermelho: ${estiloAtual.ponto}
+🔹 Mira 2x: ${estiloAtual.x2}
+🔹 Mira 4x: ${estiloAtual.x4}
+🔹 Mira AWM: ${estiloAtual.awm}
+🔹 Botão de Atirar: ${estiloAtual.botao}%
+🔹 DPI Sugerido: ${estiloAtual.dpi}
+━━━━━━━━━━━━━━━━━━
+💛 Gerado com FF — Sensi 2026
+    `;
+    
+    navigator.clipboard.writeText(texto.trim()).then(() => {
+        alert('✅ Copiado com sucesso! Agora é só abrir o Free Fire e jogar! 🎮');
+    }).catch(() => {
+        alert('Não foi possível copiar. Selecione e copie manualmente.');
+    });
+}
+
+// COMPARTILHAR
+function compartilhar() {
+    if (!estiloAtual) return;
+    
+    const texto = `🎮 ${estiloAtual.nome} — FF Sensi 2026\nGeral: ${estiloAtual.geral}\nPonto Vermelho: ${estiloAtual.ponto}\nMira 2x: ${estiloAtual.x2}\nMira 4x: ${estiloAtual.x4}\nAWM: ${estiloAtual.awm}\nDPI: ${estiloAtual.dpi}`;
+    
+    if (navigator.share) {
+        navigator.share({ title: 'Minha Sensibilidade FF', text: texto });
+    } else {
+        copiar();
+    }
+}
+
+// JOGAR AGORA
+function jogarAgora() {
+    alert('🎮 Boa sorte na partida! Ajustou sua sensibilidade? Vai lá e dá HS! 🔥🚀');
+    window.location.href = "freefire://";
+}
+</script>
+
+</body>
+</html>
